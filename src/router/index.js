@@ -8,8 +8,11 @@ const routes = [
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ];
 
+// fastsite.it serves the site under BASE_URL, crazy-workers.com at the root
+const base = window.location.pathname.startsWith('/crazy-workers') ? import.meta.env.BASE_URL : '/';
+
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(base),
   routes,
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition;

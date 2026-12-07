@@ -1,0 +1,2 @@
+# crazy-workers.com serves the site at the root, but the assets are requested under /crazy-workers/
+/crazy-workers/*  /:splat  200
